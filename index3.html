@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html lang="en" class="scroll-smooth"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Clean & Green Bangladesh: National Report & Action Platform</title> <script src="https://cdn.tailwindcss.com"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+    /* Custom Font */
+    body { font-family: 'Poppins', sans-serif; }
+
+    /* Animation Utilities */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    /* Scroll-triggered reveal class */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Chart Container Strict Styling */
+    .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 400px;
+    }
+    @media (min-width: 768px) {
+        .chart-container { height: 350px; }
+    }
+
+    /* Interactive Element Styles */
+    .tab-btn.active {
+        background-color: #10B981; /* green-500 */
+        color: white;
+        border-color: #10B981;
+    }
+</style>
+</head> <body class="bg-gray-50 text-gray-800 antialiased">
+
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#" class="flex items-center gap-2 group">
+            <span class="text-3xl group-hover:scale-110 transition-transform duration-300">🇧🇩</span>
+            <div class="flex flex-col">
+                <span class="text-xl font-bold text-green-700 leading-none">Clean & Green</span>
+                <span class="text-xs text-gray-500 font-medium tracking-wider">BANGLADESH</span>
+            </div>
+        </a>
+        
+        <div class="hidden md:flex space-x-8 items-center font-medium">
+            <a href="#stats" class="text-gray-600 hover:text-green-600 transition">The Reality</a>
+            <a href="#air-reduction" class="text-gray-600 hover:text-green-600 transition">Air Quality Action</a>
+            <a href="#initiatives" class="text-gray-600 hover:text-green-600 transition">Initiatives</a>
+            <a href="#calculator" class="text-gray-600 hover:text-green-600 transition">Your Impact</a>
+            <a href="#community" class="text-gray-600 hover:text-green-600 transition">Community</a>
+            <button onclick="scrollToPledge()" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-full transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                Take Pledge
+            </button>
+        </div>
+
+        <button class="md:hidden text-gray-600 focus:outline-none">
+            <span class="text-2xl">☰</span>
+        </button>
+    </div>
+</nav>
+
+<header class="relative bg-gradient-to-br from-green-50 to-emerald-100 overflow-hidden">
+    <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-green-200 rounded-full blur-3xl opacity-50"></div>
+    <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-blue-200 rounded-full blur-3xl opacity-50"></div>
+
+    <div class="container mx-auto px-6 py-20 md:py-32 relative z-10 flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 text-center md:text-left mb-12 md:mb-0">
+            <span class="inline-block py-1 px-3 rounded-full bg-green-200 text-green-800 text-sm font-semibold mb-4 animate-fade-in-up">National Awareness Campaign</span>
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-6 animate-fade-in-up delay-200">
+                A Cleaner Nation Starts With <span class="text-green-600">You</span>
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0 animate-fade-in-up delay-400">
+                From the bustling streets of Dhaka to the serene Sundarbans. Join the movement to reduce waste, plant trees, and restore the natural beauty of Bangladesh.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-in-up delay-600">
+                <a href="#initiatives" class="px-8 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-lg hover:bg-green-700 transition hover:-translate-y-1">Get Started</a>
+                <a href="#stats" class="px-8 py-3 bg-white text-green-700 border border-green-200 font-semibold rounded-lg shadow-sm hover:bg-green-50 transition hover:-translate-y-1">View Data</a>
+            </div>
+        </div>
+        
+        <div class="md:w-1/2 flex justify-center animate-fade-in-up delay-400">
+            <div class="relative w-full max-w-md aspect-square bg-white rounded-2xl shadow-2xl p-8 transform rotate-3 hover:rotate-0 transition duration-500">
+                <div class="absolute top-4 right-4 text-6xl opacity-20">🌿</div>
+                <div class="h-full flex flex-col justify-between border-2 border-dashed border-green-100 rounded-xl p-6">
+                    <div class="text-center">
+                        <div class="text-5xl mb-2">🇧🇩</div>
+                        <h3 class="text-2xl font-bold text-gray-800">Vision 2030</h3>
+                        <p class="text-sm text-gray-500">Green & Sustainable</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="bg-blue-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-1">💧</div>
+                            <div class="font-bold text-blue-800">Clean Water</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-1">🌳</div>
+                            <div class="font-bold text-green-800">25% Cover</div>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-1">☀️</div>
+                            <div class="font-bold text-yellow-800">Renewable</div>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-1">♻️</div>
+                            <div class="font-bold text-orange-800">Zero Waste</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="stats" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">The Current Reality</h2>
+            <p class="text-gray-600 text-lg">
+                Understanding the scale of our environmental challenge is the first step towards solving it. 
+                Recent reports highlight critical data regarding waste generation and air quality in our major urban centers.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
+            
+            <div class="bg-gray-50 rounded-2xl p-6 shadow-sm border border-gray-100 reveal delay-200">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        <span>🗑️</span> Daily Waste Generation
+                    </h3>
+                    <p class="text-sm text-gray-500">Tonnes per day in major City Corporations</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="wasteChart"></canvas>
+                </div>
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg text-sm text-blue-800">
+                    <strong>Insight:</strong> Dhaka alone generates nearly 50% of the total urban waste, posing a massive management challenge.
+                </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl p-6 shadow-sm border border-gray-100 reveal delay-400">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        <span>🥗</span> What Do We Throw Away?
+                    </h3>
+                    <p class="text-sm text-gray-500">Average composition of municipal solid waste</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="compositionChart"></canvas>
+                </div>
+                <div class="mt-4 p-4 bg-green-50 rounded-lg text-sm text-green-800">
+                    <strong>Opportunity:</strong> ~70% of our waste is organic. Composting this could revolutionize our agriculture and reduce landfill pressure.
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-gray-50 rounded-2xl p-6 shadow-sm border border-gray-100 reveal delay-200">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                            <span>🌫️</span> Annual Average Air Quality Index (AQI) by Division
+                        </h3>
+                        <p class="text-sm text-gray-500">10-Year Trend (2015-2024) for Major Divisions (Hypothetical Data)</p>
+                    </div>
+                    <div class="flex gap-2 mt-4 md:mt-0">
+                        <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-800">Good (0-50)</span>
+                        <span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-800">Moderate (51-100)</span>
+                        <span class="px-2 py-1 text-xs rounded bg-orange-100 text-orange-800">Unhealthy (101-150)</span>
+                        <span class="px-2 py-1 text-xs rounded bg-red-100 text-red-800">Very Unhealthy (150+)</span>
+                    </div>
+                </div>
+                <div class="chart-container w-full" style="max-width: 100%;">
+                    <canvas id="aqiChart"></canvas>
+                </div>
+                </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="air-reduction" class="py-20 bg-emerald-100">
+    <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Steps to Fight Air Pollution</h2>
+            <p class="text-gray-600 text-lg">
+                The air we breathe is a shared responsibility. Implement these targeted steps to reduce airborne contaminants in your locality.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden reveal delay-200 hover:shadow-2xl transition duration-300">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-8xl bg-blue-100/70 text-blue-700">🚴</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Promote Green Commuting</h3>
+                    <p class="text-gray-600 text-sm">Use public transport, ride a bicycle, or walk for short distances. Ensure your vehicle passes emissions tests regularly to minimize harmful exhaust fumes.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden reveal delay-400 hover:shadow-2xl transition duration-300">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-8xl bg-red-100/70 text-red-700">🚫🔥</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Stop Open Waste Burning</h3>
+                    <p class="text-gray-600 text-sm">Burning garbage, especially plastic and rubber, releases highly toxic dioxins and particulate matter (PM2.5) directly into the air. Report instances of open burning to local authorities.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden reveal delay-600 hover:shadow-2xl transition duration-300">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-8xl bg-yellow-100/70 text-yellow-700">🏗️💧</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Control Construction Dust</h3>
+                    <p class="text-gray-600 text-sm">If you are near a construction site, advocate for best practices: wetting down construction materials, covering soil and debris piles, and using tarpaulin covers on trucks.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden reveal delay-800 hover:shadow-2xl transition duration-300">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-8xl bg-green-100/70 text-green-700">🌳</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Plant Air-Purifying Plants</h3>
+                    <p class="text-gray-600 text-sm">Plant trees outside and use indoor plants (like Neem or Areca Palms) to naturally filter indoor air, which can often be more polluted than outdoor air.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden reveal delay-1000 hover:shadow-2xl transition duration-300">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-8xl bg-purple-100/70 text-purple-700">🔌⬇️</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Reduce Electricity Consumption</h3>
+                    <p class="text-gray-600 text-sm">Lowering energy use reduces the demand on power plants, many of which are coal or gas-fired and contribute significantly to air pollution.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section id="initiatives" class="py-20 bg-green-900 text-white relative">
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+    
+    <div class="container mx-auto px-6 relative z-10">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Strategic Action Plan</h2>
+            <p class="text-green-100 max-w-2xl mx-auto">
+                We can't change everything overnight, but we can take strategic steps in key areas. 
+                Explore the pillars of our "Clean & Green" roadmap.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-12 reveal delay-200">
+            <button onclick="switchTab('waste')" id="btn-waste" class="tab-btn active px-6 py-3 rounded-full border border-green-400 font-semibold hover:bg-green-700 transition">
+                ♻️ Waste Management
+            </button>
+            <button onclick="switchTab('energy')" id="btn-energy" class="tab-btn px-6 py-3 rounded-full border border-green-400 font-semibold hover:bg-green-700 transition">
+                ⚡ Energy & Air
+            </button>
+            <button onclick="switchTab('nature')" id="btn-nature" class="tab-btn px-6 py-3 rounded-full border border-green-400 font-semibold hover:bg-green-700 transition">
+                🌱 Nature & Biodiversity
+            </button>
+        </div>
+
+        <div id="content-waste" class="tab-content grid md:grid-cols-3 gap-6 animate-fade-in-up">
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700 hover:border-green-500 transition group">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">🥡</div>
+                <h3 class="text-xl font-bold mb-2">Stop Single-Use Plastic</h3>
+                <p class="text-green-200 text-sm mb-4">Bangladesh was the first to ban polythene bags. Let's enforce it by using Jute bags for groceries.</p>
+                <ul class="text-sm text-green-100 space-y-2">
+                    <li>• Carry a reusable water bottle</li>
+                    <li>• Refuse plastic straws</li>
+                    <li>• Use cloth bags for shopping</li>
+                </ul>
+            </div>
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700 hover:border-green-500 transition group">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">🍂</div>
+                <h3 class="text-xl font-bold mb-2">Home Composting</h3>
+                <p class="text-green-200 text-sm mb-4">Turn kitchen scraps into gold for your garden. It reduces landfill methane emissions.</p>
+                <div class="bg-green-900/50 p-3 rounded text-xs">
+                    <strong>Tip:</strong> Mix "Greens" (scraps) with "Browns" (dry leaves) for best results.
+                </div>
+            </div>
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700 hover:border-green-500 transition group">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">📱</div>
+                <h3 class="text-xl font-bold mb-2">E-Waste Awareness</h3>
+                <p class="text-green-200 text-sm mb-4">Electronics contain toxic metals. Never throw batteries or phones in regular trash.</p>
+                <a href="#" class="text-green-300 text-sm font-semibold hover:underline">Find local collection center →</a>
+            </div>
+        </div>
+
+        <div id="content-energy" class="tab-content hidden grid md:grid-cols-3 gap-6">
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700">
+                <div class="text-4xl mb-4">🚲</div>
+                <h3 class="text-xl font-bold mb-2">Green Commute</h3>
+                <p class="text-green-200 text-sm">Traffic congestion costs Dhaka millions. Using bicycles or walking for short trips improves air and health.</p>
+            </div>
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700">
+                <div class="text-4xl mb-4">💡</div>
+                <h3 class="text-xl font-bold mb-2">Energy Efficiency</h3>
+                <p class="text-green-200 text-sm">Switch to LED bulbs and turn off appliances when not in use. It reduces the load on the national grid.</p>
+            </div>
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700">
+                <div class="text-4xl mb-4">🧱</div>
+                <h3 class="text-xl font-bold mb-2">Green Construction</h3>
+                <p class="text-green-200 text-sm">Advocate for hollow bricks (non-fired) which reduce pollution from traditional brick kilns.</p>
+            </div>
+        </div>
+
+        <div id="content-nature" class="tab-content hidden grid md:grid-cols-3 gap-6">
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700">
+                <div class="text-4xl mb-4">🌳</div>
+                <h3 class="text-xl font-bold mb-2">Rooftop Gardening</h3>
+                <p class="text-green-200 text-sm">Transform concrete jungles into green havens. Rooftop gardens lower building temperature.</p>
+            </div>
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700">
+                <div class="text-4xl mb-4">🌊</div>
+                <h3 class="text-xl font-bold mb-2">River Protection</h3>
+                <p class="text-green-200 text-sm">Our rivers are our lifeline. Report illegal dumping and participate in riverbank cleanups.</p>
+            </div>
+            <div class="bg-green-800 p-6 rounded-xl border border-green-700">
+                <div class="text-4xl mb-4">🦅</div>
+                <h3 class="text-xl font-bold mb-2">Save Wildlife</h3>
+                <p class="text-green-200 text-sm">Protect local birds and animals by planting native fruit-bearing trees instead of decorative exotic ones.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="calculator" class="py-20 bg-emerald-50">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+            
+            <div class="lg:w-1/2 w-full reveal">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Calculate Your Contribution</h2>
+                <p class="text-gray-600 mb-8">See how small daily changes add up over a year. Enter your goals below:</p>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">Plastic Bags Avoided (per week)</label>
+                        <input type="range" id="plasticInput" min="0" max="20" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-green-600">
+                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                            <span>0</span>
+                            <span id="plasticVal" class="font-bold text-green-600 text-lg">5</span>
+                            <span>20</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-gray-700 font-semibold mb-2">Trees Planted (per year)</label>
+                        <input type="range" id="treeInput" min="0" max="10" value="2" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-green-600">
+                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                            <span>0</span>
+                            <span id="treeVal" class="font-bold text-green-600 text-lg">2</span>
+                            <span>10</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <h4 class="text-xs uppercase text-gray-500 font-bold tracking-wider mb-4">Your Annual Impact</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <div class="text-3xl font-bold text-gray-800" id="resultBags">260</div>
+                                <div class="text-sm text-gray-500">Bags Saved</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-gray-800" id="resultCo2">44 kg</div>
+                                <div class="text-sm text-gray-500">CO₂ Absorbed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 w-full reveal delay-200">
+                <div class="pl-0 lg:pl-10">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">Why This Matters?</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-xl flex-shrink-0">🌊</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Drainage Congestion</h4>
+                                <p class="text-sm text-gray-600">Discarded plastic bags are the #1 cause of waterlogging in Dhaka during monsoon. Every bag saved helps reduce urban flooding.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-xl flex-shrink-0">🌬️</div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Cleaner Air</h4>
+                                <p class="text-sm text-gray-600">A mature tree absorbs roughly 22kg of CO2 per year and filters particulate matter, crucial for combating our air pollution crisis.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="scrollToPledge()" class="text-green-600 font-bold hover:underline flex items-center gap-2">
+                            Ready to commit? Take the pledge <span class="text-xl">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="community" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Community Heroes</h2>
+            <p class="text-gray-600">Ordinary citizens doing extraordinary things.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white rounded-xl shadow hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden reveal delay-200">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-6xl bg-green-100 text-green-500">👨‍🏫</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-bold text-green-600 mb-2">EDUCATION</div>
+                    <h3 class="font-bold text-lg mb-2">Rahim's School Project</h3>
+                    <p class="text-gray-600 text-sm mb-4">Rahim organized 500 students in Comilla to start a zero-waste campus initiative.</p>
+                </div>
+            </div>
+             <div class="bg-white rounded-xl shadow hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden reveal delay-400">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-6xl bg-blue-100 text-blue-500">🚣‍♀️</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-bold text-blue-600 mb-2">CLEANUP</div>
+                    <h3 class="font-bold text-lg mb-2">River Guardians</h3>
+                    <p class="text-gray-600 text-sm mb-4">A youth group in Sylhet removes 100kg of plastic from the Surma river every Friday.</p>
+                </div>
+            </div>
+             <div class="bg-white rounded-xl shadow hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden reveal delay-600">
+                <div class="h-48 bg-gray-200 relative">
+                    <div class="absolute inset-0 flex items-center justify-center text-6xl bg-yellow-100 text-yellow-500">🏙️</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-bold text-yellow-600 mb-2">URBAN FARMING</div>
+                    <h3 class="font-bold text-lg mb-2">Green Roofs Dhaka</h3>
+                    <p class="text-gray-600 text-sm mb-4">Mrs. Fatema converted her apartment roof into a vegetable garden feeding 10 families.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="pledge-section" class="bg-gradient-to-r from-green-600 to-emerald-700 rounded-3xl p-8 md:p-12 text-center text-white shadow-2xl reveal">
+            <div class="text-5xl md:text-6xl font-bold mb-4" id="pledgeCounter">12,450</div>
+            <h3 class="text-2xl font-semibold mb-8">Citizens Pledged This Month</h3>
+            
+            <div class="max-w-md mx-auto bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20">
+                <h4 class="font-bold mb-4">Join the Movement</h4>
+                <form id="pledgeForm" class="space-y-4" onsubmit="handlePledge(event)">
+                    <input type="text" placeholder="Your Name" required class="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-300">
+                    <select class="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-300">
+                        <option>I pledge to reduce plastic</option>
+                        <option>I pledge to plant a tree</option>
+                        <option>I pledge to compost waste</option>
+                    </select>
+                    <button type="submit" class="w-full bg-white text-green-700 font-bold py-3 rounded-lg hover:bg-green-50 transition transform hover:scale-105">
+                        Sign the Pledge
+                    </button>
+                </form>
+                <p id="pledgeMsg" class="hidden mt-4 text-green-200 font-bold animate-pulse">Thank you for your commitment! 🎉</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+    <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                <h3 class="text-2xl font-bold text-white mb-4">Clean & Green 🇧🇩</h3>
+                <p class="max-w-xs text-sm">
+                    A national initiative dedicated to spreading awareness, driving action, and building a sustainable future for Bangladesh.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#stats" class="hover:text-green-400">Statistics</a></li>
+                    <li><a href="#air-reduction" class="hover:text-green-400">Air Quality Action</a></li>
+                    <li><a href="#initiatives" class="hover:text-green-400">Initiatives</a></li>
+                    <li><a href="#community" class="hover:text-green-400">Community Stories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Emergency Contact</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>National Help: 999</li>
+                    <li>Forest Dept: +880-2-XXXXXXX</li>
+                    <li>Dhaka North Clean: 096XXXXXXX</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-sm">
+            <p>&copy; 2025 Clean & Green Bangladesh Awareness. Developed for a better tomorrow.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // --- 1. Tab Logic ---
+    function switchTab(tabName) {
+        // Hide all contents
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        // Remove active style from all buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active', 'bg-green-500', 'text-white', 'border-green-500'));
+        // Reset base styles for buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.add('border-green-400'));
+
+        // Show selected content
+        document.getElementById('content-' + tabName).classList.remove('hidden');
+        // Add active style to selected button
+        const activeBtn = document.getElementById('btn-' + tabName);
+        activeBtn.classList.add('active');
+    }
+
+    // --- 2. Calculator Logic ---
+    const plasticInput = document.getElementById('plasticInput');
+    const treeInput = document.getElementById('treeInput');
+    const plasticVal = document.getElementById('plasticVal');
+    const treeVal = document.getElementById('treeVal');
+    const resultBags = document.getElementById('resultBags');
+    const resultCo2 = document.getElementById('resultCo2');
+
+    function updateCalculator() {
+        const bagsPerWeek = parseInt(plasticInput.value);
+        const treesPerYear = parseInt(treeInput.value);
+
+        // Display values
+        plasticVal.textContent = bagsPerWeek;
+        treeVal.textContent = treesPerYear;
+
+        // Calculations
+        // 52 weeks/year. 
+        const totalBags = bagsPerWeek * 52;
+        
+        // CO2: 1 tree ~ 22kg/year. 
+        // Approx 0.03kg CO2 per plastic bag produced/disposed.
+        const plasticCo2Saved = totalBags * 0.03;
+        const treeCo2Absorbed = treesPerYear * 22;
+        const totalCo2 = Math.round(plasticCo2Saved + treeCo2Absorbed);
+
+        resultBags.textContent = totalBags;
+        resultCo2.textContent = totalCo2 + " kg";
+    }
+
+    plasticInput.addEventListener('input', updateCalculator);
+    treeInput.addEventListener('input', updateCalculator);
+    // Initialize calculator on load
+    document.addEventListener('DOMContentLoaded', updateCalculator);
+
+    // --- 3. Pledge Counter Logic ---
+    function handlePledge(e) {
+        e.preventDefault();
+        const counter = document.getElementById('pledgeCounter');
+        let currentVal = parseInt(counter.innerText.replace(',', ''));
+        
+        // Simulate API call
+        const btn = e.target.querySelector('button');
+        const originalText = btn.innerText;
+        btn.innerText = "Signing...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            currentVal++;
+            counter.innerText = currentVal.toLocaleString();
+            document.getElementById('pledgeForm').classList.add('hidden');
+            document.getElementById('pledgeMsg').classList.remove('hidden');
+        }, 1000);
+    }
+
+    function scrollToPledge() {
+        document.getElementById('pledge-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- 4. Scroll Reveal Animation ---
+    function revealOnScroll() {
+        const reveals = document.querySelectorAll('.reveal');
+        const windowHeight = window.innerHeight;
+        const elementVisible = 100;
+
+        for (let i = 0; i < reveals.length; i++) {
+            const elementTop = reveals[i].getBoundingClientRect().top;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add('active');
+            }
+        }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    // Trigger once on load
+    revealOnScroll();
+
+    // --- 5. Chart.js Implementations ---
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // Chart Defaults
+        Chart.defaults.font.family = "'Poppins', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        // 1. Waste Generation Chart (Bar)
+        const wasteCtx = document.getElementById('wasteChart').getContext('2d');
+        new Chart(wasteCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Dhaka', 'Chittagong', 'Khulna', 'Rajshahi', 'Sylhet'],
+                datasets: [{
+                    label: 'Waste (Tonnes/Day)',
+                    data: [5500, 2500, 800, 450, 300], // Approximate data
+                    backgroundColor: '#10B981',
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { backgroundColor: '#065F46' }
+                },
+                scales: {
+                    y: { 
+                        beginAtZero: true,
+                        grid: { borderDash: [2, 4] }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // 2. Composition Chart (Doughnut)
+        const compCtx = document.getElementById('compositionChart').getContext('2d');
+        new Chart(compCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Organic (Food/Veg)', 'Plastic', 'Paper', 'Glass/Metal', 'Others'],
+                datasets: [{
+                    data: [70, 10, 8, 5, 7], // Typical BD composition
+                    backgroundColor: [
+                        '#059669', // Organic - Green
+                        '#EF4444', // Plastic - Red
+                        '#F59E0B', // Paper - Yellow
+                        '#3B82F6', // Glass - Blue
+                        '#9CA3AF'  // Others - Gray
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // 3. AQI Chart (Line) - UPDATED IMPLEMENTATION
+        const aqiCtx = document.getElementById('aqiChart').getContext('2d');
+        new Chart(aqiCtx, {
+            type: 'line',
+            data: {
+                labels: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+                datasets: [{
+                    label: 'Dhaka (Avg Annual AQI)',
+                    data: [150, 165, 170, 185, 195, 180, 205, 215, 230, 240], // Hypothetical data showing increase
+                    borderColor: '#EF4444', // Red for high pollution
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    fill: false,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }, {
+                    label: 'Chattogram (Avg Annual AQI)',
+                    data: [120, 125, 130, 140, 150, 135, 145, 155, 160, 170], // Hypothetical data
+                    borderColor: '#F97316', // Orange
+                    backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                    fill: false,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }, {
+                    label: 'Khulna (Avg Annual AQI)',
+                    data: [80, 85, 90, 95, 100, 90, 105, 110, 115, 120], // Hypothetical data
+                    borderColor: '#F59E0B', // Yellow/Amber
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    fill: false,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }, {
+                    label: 'Sylhet (Avg Annual AQI)',
+                    data: [65, 70, 75, 70, 80, 75, 85, 90, 95, 100], // Hypothetical data
+                    borderColor: '#10B981', // Green/Teal
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: false,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        display: true,
+                        position: 'bottom' 
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label + ': ' + context.parsed.y + ' AQI';
+                                if(context.parsed.y > 200) label += ' (Very Unhealthy)';
+                                else if(context.parsed.y > 150) label += ' (Unhealthy)';
+                                else if(context.parsed.y > 100) label += ' (Moderate)';
+                                else label += ' (Good/Moderate)';
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [2, 4] },
+                        title: { display: true, text: 'AQI Value' }
+                    },
+                    x: { 
+                        grid: { display: false },
+                        title: { display: true, text: 'Year' }
+                    }
+                }
+            }
+        });
+    });
+</script>
+</body> </html>
